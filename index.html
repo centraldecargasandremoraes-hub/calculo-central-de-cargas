@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cálculo Central de Cargas</title>
+
+<style>
+body{
+    background:#000000;
+    color:#FFFFFF;
+    font-family:Arial, sans-serif;
+    padding:20px;
+}
+h1{
+    color:#B00020;
+}
+h2{
+    color:#FFFFFF;
+}
+input, button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+}
+input{
+    background:#2E2E2E;
+    color:#FFFFFF;
+}
+button{
+    background:#B00020;
+    color:#FFFFFF;
+    font-weight:bold;
+}
+.resultado{
+    margin-top:20px;
+    padding:15px;
+    background:#2E2E2E;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Transportes André Moraes</h1>
+<h2>Cálculo Central de Cargas</h2>
+
+<input type="number" id="valor" placeholder="Valor do Frete">
+<input type="number" id="icms" placeholder="Alíquota ICMS (%)">
+
+<button onclick="calcular()">CALCULAR</button>
+
+<div class="resultado" id="resultado"></div>
+
+<script>
+function calcular(){
+
+let valor = parseFloat(document.getElementById("valor").value);
+let icmsPerc = parseFloat(document.getElementById("icms").value);
+
+if(isNaN(valor) || isNaN(icmsPerc)){
+    alert("Preencha todos os campos corretamente.");
+    return;
+}
+
+let icms = valor * (icmsPerc/100);
+let pis = valor * 0.0065;
+let cofins = valor * 0.03;
+let irpj = valor * 0.048;
+let csll = valor * 0.0288;
+
+let totalImpostos = icms + pis + cofins + irpj + csll;
+let lucro = valor - totalImpostos;
+
+document.getElementById("resultado").innerHTML = `
+ICMS: R$ ${icms.toFixed(2)} <br>
+PIS: R$ ${pis.toFixed(2)} <br>
+COFINS: R$ ${cofins.toFixed(2)} <br>
+IRPJ: R$ ${irpj.toFixed(2)} <br>
+CSLL: R$ ${csll.toFixed(2)} <br><br>
+<strong>Total Impostos:</strong> R$ ${totalImpostos.toFixed(2)} <br>
+<strong>Lucro Líquido:</strong> R$ ${lucro.toFixed(2)}
+`;
+}
+</script>
+
+</body>
+</html>
